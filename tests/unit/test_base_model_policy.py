@@ -14,7 +14,8 @@ Two layers:
    and optional ``ISAAC_RL_TEST_GR00T_BC_CKPT``) are available and skips
    otherwise; the served DreamZero base model runs against the in-process fake
    server (no network, no model stack) whenever ``msgpack`` is installed; the
-   in-process DreamZero and pi0 base models run over scripted stand-in policies.
+   in-process DreamZero, pi0, and DuoRT base models run over scripted stand-in
+   policies.
 
 The generic suite is capability-aware: steering-mode cases assert the pinned
 ``NotImplementedError`` on base models that report ``supports_steering=False``
@@ -212,9 +213,41 @@ def _build_dreamzero_base_model():
     return DreamZeroBaseModelPolicy(_ScriptedDreamZeroPolicy())
 
 
+def _build_duort_base_model():
+    """The DuoRT base model over a scripted stand-in for DuoRTPolicy."""
+    pytest.importorskip("torch", reason="torch needed by the DuoRT policy module")
+    from isaac_rl_posttraining.policies.duort.base_model import DuoRTBaseModelPolicy
+
+    class _ScriptedDuoRTPolicy:
+        action_horizon = 16
+        action_dim = 7
+        head_latent_horizon = 50
+        head_latent_dim = 32
+        task = None
+
+        def __init__(self) -> None:
+            self._rng = np.random.default_rng(11)
+
+        def infer(self, observations, init_noise=None):
+            batch = int(np.asarray(observations["state"]).shape[0])
+            if init_noise is None:
+                return self._rng.standard_normal(
+                    (batch, self.action_horizon, self.action_dim)
+                ).astype(np.float32)
+            expected = (batch, self.head_latent_horizon, self.head_latent_dim)
+            assert init_noise.shape == expected, init_noise.shape
+            return np.array(
+                init_noise[:, : self.action_horizon, : self.action_dim],
+                dtype=np.float32,
+                copy=True,
+            )
+
+    return DuoRTBaseModelPolicy(_ScriptedDuoRTPolicy(), latent_dim=32)
+
+
 @pytest.fixture(
     scope="module",
-    params=["mock", "gr00t", "dreamzero_local", "dreamzero_server", "pi0"],
+    params=["mock", "gr00t", "dreamzero_local", "dreamzero_server", "pi0", "duort"],
 )
 def any_base_model(request):
     """Every registered, constructible BaseModelPolicy implementation."""
@@ -226,6 +259,8 @@ def any_base_model(request):
         return _build_dreamzero_server_base_model()
     if request.param == "pi0":
         return _build_pi0_base_model()
+    if request.param == "duort":
+        return _build_duort_base_model()
     return _build_gr00t_base_model()
 
 

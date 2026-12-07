@@ -132,21 +132,29 @@ class LocalBasePart:
         """Decode every session's environment actions, batched where that cannot change a result."""
         evaluation_modes = [mode == "eval" for mode in modes]
         selected = [] if actions is None else list(actions)
-        prepared = self._seeded_batch_noise(
-            selected, session_ids, evaluation_modes, randomness, native=actions is None
+        batch_eligible = (
+            len(observations) > 1
+            and bool(getattr(self.base_model, "supports_batched_infer", False))
+            and options.action_modulator is None
+            and options.batched
+        )
+        prepared = (
+            self._seeded_batch_noise(
+                selected,
+                session_ids,
+                evaluation_modes,
+                randomness,
+                native=actions is None,
+            )
+            if batch_eligible
+            else None
         )
         if actions is None:
             seeded = any(randomness.seeded(session_id) for session_id in session_ids)
             batch_allowed = not seeded or prepared is not None
         else:
             batch_allowed = not any(evaluation_modes) or prepared is not None
-        can_batch_decode = (
-            len(observations) > 1
-            and batch_allowed
-            and bool(getattr(self.base_model, "supports_batched_infer", False))
-            and options.action_modulator is None
-            and options.batched
-        )
+        can_batch_decode = batch_eligible and batch_allowed
         if can_batch_decode:
             combined = None if actions is None else np.concatenate(selected, axis=0)
             decoded = self._decode_batches(

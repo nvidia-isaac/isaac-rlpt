@@ -35,6 +35,7 @@ def _compose(*overrides: str):
         ("algorithm=sft", "base_model=pi0"),
         ("base_model=dreamzero_local",),
         ("base_model=dreamzero_server",),
+        ("base_model=duort",),
     ],
 )
 def test_composition_emits_no_same_name_schema_warning(overrides):

@@ -26,6 +26,7 @@ Per-base-model fields (checkpoint paths, action geometry) live in the group file
 | `pi0` | yes | integrated on LIBERO; the setting of the DSRL paper | the [dsrl_openpi](https://github.com/jesbu1/dsrl_openpi) fork installed from source | openpi checkpoints (`gs://openpi-assets`) |
 | `dreamzero_local` | yes | experimental; loads the frozen DreamZero world-action model in this process | `uv sync --extra dreamzero-local`, then `uv pip install -e /path/to/dreamzero --no-deps` | DreamZero checkpoint directories (`config.json`, `model.safetensors`, `experiment_cfg/metadata.json`) |
 | `dreamzero_server` | no (native evaluation only) | experimental; client to a served DreamZero model | `uv sync --inexact --extra dreamzero` (`--inexact` keeps packages installed with `uv pip`, such as GR00T and openpi) | served by an external DreamZero server |
+| `duort` | yes | CUDA-Graph dual-system VLA runtime (GR00T N1.5/N1.7, pi0.5, LingBot-VLA2, SmolVLA) | `uv pip install --no-build-isolation "duort @ git+https://github.com/duort-project/duort.git"` | Hugging Face repo IDs or local checkpoint directories |
 
 Fine-tuning uses the same `base_model=` selection; `gr00t_n15`, `gr00t_n17` and `pi0` have a trainable adapter (`isaac_rl_posttraining/policies/trainable.py`), the others do not.
 A base model with `supports_steering=False` can only run native evaluation, and the training entry point enforces that up front.

@@ -1,0 +1,18 @@
+# DuoRT base model: CUDA-Graph dual-system VLA runtime supporting GR00T N1.5,
+# GR00T N1.7, pi0.5, LingBot-VLA2, and SmolVLA behind one BaseModelPolicy
+# interface with initial flow-noise steering.
+#
+# Requires the optional duort package (installed outside uv.lock; see
+# docs/pages/installation.md) and a checkpoint path or Hugging Face repo id in
+# base_model.ckpt.
+
+defaults:
+  - base_base_model
+  - _self_
+
+name: duort
+ckpt: null
+embodiment_tag: null
+task_instruction: null
+action_horizon: null
+action_dim: null

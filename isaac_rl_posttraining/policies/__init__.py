@@ -55,6 +55,10 @@ _BASE_MODELS: dict[str, tuple[str, str]] = {
         "isaac_rl_posttraining.policies.dreamzero.server_base_model",
         "DreamZeroServerBaseModelPolicy",
     ),
+    "duort": (
+        "isaac_rl_posttraining.policies.duort.base_model",
+        "DuoRTBaseModelPolicy",
+    ),
 }
 
 #: Optional modules a base model needs at construction time. A base model is
@@ -63,6 +67,7 @@ _OPTIONAL_REQUIREMENTS: dict[str, tuple[str, ...]] = {
     "pi0": ("openpi", "openpi_client"),
     "dreamzero_local": ("groot", "einops", "safetensors"),
     "dreamzero_server": ("websockets", "msgpack"),
+    "duort": ("duort",),
 }
 
 

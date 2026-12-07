@@ -25,7 +25,10 @@ class BaseModelConfig:
 
     name: str = field(
         default="gr00t",
-        metadata={"help": "Registry name of the base model (mock, gr00t, pi0, dreamzero, dreamzero_server)"},
+        metadata={
+            "help": "Registry name of the base model "
+            "(mock, gr00t, pi0, dreamzero_local, dreamzero_server, duort)"
+        },
     )
     # Checkpoint-loaded base models (gr00t, pi0).
     ckpt: Optional[str] = field(

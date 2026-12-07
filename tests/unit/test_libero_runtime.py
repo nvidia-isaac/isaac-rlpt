@@ -98,7 +98,7 @@ def test_registry_resolves_the_libero_entry_lazily() -> None:
     assert isinstance(entry, libero_runtime.Libero)
     assert get_simulator_entry("libero/libero_10/1") is entry
     assert entry.evaluation == "fresh_workers"
-    assert entry.base_models == ("gr00t", "gr00t_n15", "gr00t_n17")
+    assert entry.base_models == ("gr00t", "gr00t_n15", "gr00t_n17", "duort")
     assert entry.steering_key_mapping(_spec(1))["image"] == [
         "video.image",
         "video.wrist_image",
@@ -280,7 +280,7 @@ def test_ppo_evaluation_policy_enables_deterministic_inference() -> None:
             "libero_pi0/libero_90/3",
             libero_runtime.LiberoPi0,
             "make_libero_pi0_env",
-            ("pi0",),
+            ("pi0", "duort"),
             ["observation/image"],
             {"task_id": 3},
         ),
@@ -376,6 +376,20 @@ def test_pi0_and_dreamzero_entries_build_their_own_conventions(
                 "env.env_name=libero_dreamzero/libero_spatial/0",
             ],
             "libero_dreamzero",
+        ),
+        (
+            [
+                "base_model=duort",
+                "env.env_name=libero/libero_10/0",
+            ],
+            "libero",
+        ),
+        (
+            [
+                "base_model=duort",
+                "env.env_name=libero_pi0/libero_10/0",
+            ],
+            "libero_pi0",
         ),
     ],
 )

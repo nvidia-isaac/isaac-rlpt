@@ -115,7 +115,7 @@ class Libero(_LiberoEntry):
     """GR00T conventions: the cameras under ``video.*``, model-space actions."""
 
     name = "libero"
-    base_models = ("gr00t", "gr00t_n15", "gr00t_n17")
+    base_models = ("gr00t", "gr00t_n15", "gr00t_n17", "duort")
     key_mapping: ClassVar[dict[str, Any]] = {
         "state": "state",
         "language": None,
@@ -132,7 +132,7 @@ class LiberoPi0(_LiberoEntry):
     """pi0 conventions: pad-resized cameras under ``observation/*``, end-effector state, env-space actions."""
 
     name = "libero_pi0"
-    base_models = ("pi0",)
+    base_models = ("pi0", "duort")
     key_mapping = PI0_LIBERO_DSRL_KEY_MAPPING
     camera_keys = PI0_LIBERO_CAMERA_KEYS
     image_size = PI0_LIBERO_IMAGE_SIZE

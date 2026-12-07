@@ -110,6 +110,7 @@ uv sync --inexact --extra rlinf
 | `pi0` | the `dsrl_openpi` fork from source, plus its `openpi-client` package |
 | `dreamzero_local` | `uv sync --extra dreamzero-local`, then `uv pip install -e /path/to/dreamzero --no-deps`, in its own environment (the `uv sync` removes GR00T and openpi) |
 | `dreamzero_server` | `uv sync --inexact --extra dreamzero` |
+| `duort` | `uv pip install --no-build-isolation "duort @ git+https://github.com/duort-project/duort.git"` |
 | `mock` | nothing; runs the whole pipeline with no GPU |
 
 `/path/to/...` is your own checkout of that repository.

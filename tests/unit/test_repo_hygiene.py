@@ -210,6 +210,7 @@ def test_import_isaac_rl_without_optional_deps():
         "gr00t",
         "openpi",
         "openpi_client",
+        "duort",
         "lerobot",
         "sentence_transformers",
         "websockets",
@@ -244,6 +245,7 @@ def test_import_isaac_rl_without_optional_deps():
         # The DreamZero package must import without its client extra: only
         # sending/receiving frames needs websockets/msgpack.
         import {PACKAGE_NAME}.policies.dreamzero
+        import {PACKAGE_NAME}.policies.duort
         # The transport seam must import without pyzmq (the ZeroMQ transport
         # imports its dependencies lazily, at construction).
         import {PACKAGE_NAME}.envs.zmq_transport
